@@ -28,8 +28,14 @@ Feuille de route complète : voir `CLAUDE.md`.
 - [ ] Test en jeu : `runServer` demande d'accepter l'EULA Mojang (décision de l'utilisateur)
 - [ ] Pas de test unitaire sur les commandes (dépendent de Minecraft)
 
+## Étape 4 — Chat / TAB (CODÉ, build vert, NON testé en jeu)
+- [x] `ChatTabHandler` : `NameFormat` (prefix+pseudo+suffix), `TabListNameFormat` (prefix+pseudo, jamais suffix)
+- [x] `RankText` : codes `&`, `&#RRGGBB`, couleur du pseudo, rang `hidden` = pas d'affichage
+- [x] Rafraîchissement à la connexion et sur `RankChangedEvent`
+- [ ] Vérifier en jeu : suffix absent du TAB, présent dans le chat
+
 ## Prochaine étape
-- [ ] Étape 4 : chat prefix/suffix + TAB prefix
+- [ ] Étape 5 : wrapper des requirements de commandes (Mixin) + mapping des modids
 
 ## Avant publication
 - [ ] Remplir `mod_authors`, `mod_description`, choisir la licence, version semver

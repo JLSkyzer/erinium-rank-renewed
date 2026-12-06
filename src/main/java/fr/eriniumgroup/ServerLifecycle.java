@@ -29,8 +29,14 @@ public final class ServerLifecycle {
     private static final Logger LOGGER = LoggerFactory.getLogger(ServerLifecycle.class);
 
     private static volatile RankManager manager;
+    private static volatile MinecraftServer server;
 
     private ServerLifecycle() {}
+
+    /** Serveur en cours, ou {@code null} hors session. */
+    public static MinecraftServer server() {
+        return server;
+    }
 
     /** Gestionnaire du serveur en cours, ou {@code null} s'il n'est pas chargé. */
     public static RankManager manager() {
@@ -40,6 +46,7 @@ public final class ServerLifecycle {
     @SubscribeEvent
     public static void onServerStarting(ServerStartingEvent event) {
         MinecraftServer server = event.getServer();
+        ServerLifecycle.server = server;
         Path root = server.getWorldPath(LevelResource.ROOT).resolve("erinium_rank");
         RankManager m = new RankManager(new RankStorage(root.resolve("ranks")),
                 new PlayerDataStorage(root.resolve("players.json")));
@@ -60,6 +67,7 @@ public final class ServerLifecycle {
     public static void onServerStopped(ServerStoppedEvent event) {
         RankAPI.setProvider(null);
         manager = null;
+        server = null;
     }
 
     /** Purge périodique des rangs expirés (toutes les 10 s) : nettoie le disque et notifie. */
