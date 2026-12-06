@@ -21,8 +21,15 @@ Feuille de route complète : voir `CLAUDE.md`.
 - [x] Événements Forge `RankChangedEvent` / `PermissionChangedEvent` + purge des rangs expirés toutes les 10 s (`ServerLifecycle`)
 - [ ] Non vérifié en jeu (`runServer` pas lancé)
 
+## Étape 3 — `/rank` (CODÉ, build vert, NON testé en jeu)
+- [x] `RankCommand` (arbre Brigadier, OP 4) + `RankActions` (logique, erreurs en messages traduits)
+- [x] list, info, create, delete, set <champ>, parents add/remove, perm set/unset, give/remove [durée], player <joueur> [set|unset], reload
+- [x] Langues en_us + fr_fr
+- [ ] Test en jeu : `runServer` demande d'accepter l'EULA Mojang (décision de l'utilisateur)
+- [ ] Pas de test unitaire sur les commandes (dépendent de Minecraft)
+
 ## Prochaine étape
-- [ ] Étape 3 : commande `/rank`
+- [ ] Étape 4 : chat prefix/suffix + TAB prefix
 
 ## Avant publication
 - [ ] Remplir `mod_authors`, `mod_description`, choisir la licence, version semver

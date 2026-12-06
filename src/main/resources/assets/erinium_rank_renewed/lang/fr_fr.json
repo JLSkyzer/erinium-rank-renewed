@@ -1,0 +1,22 @@
+{
+  "erinium_rank_renewed.command.not_ready": "Les rangs ne sont pas chargés (voir les logs du serveur).",
+  "erinium_rank_renewed.command.invalid": "Invalide : %s",
+  "erinium_rank_renewed.command.io_error": "Sauvegarde impossible : %s",
+  "erinium_rank_renewed.command.unknown_rank": "Rang inconnu : %s",
+  "erinium_rank_renewed.command.created": "Rang '%s' créé.",
+  "erinium_rank_renewed.command.deleted": "Rang '%s' supprimé.",
+  "erinium_rank_renewed.command.updated": "Rang '%s' modifié (%s).",
+  "erinium_rank_renewed.command.reloaded": "%s rang(s) rechargé(s).",
+  "erinium_rank_renewed.command.given": "Rang '%s' donné à %s joueur(s).",
+  "erinium_rank_renewed.command.taken": "Rang '%s' retiré à %s joueur(s).",
+  "erinium_rank_renewed.command.player_perm": "Permission '%s' modifiée pour %s joueur(s).",
+  "erinium_rank_renewed.command.list.empty": "Aucun rang défini.",
+  "erinium_rank_renewed.command.list.entry": "- %s (poids %s, %s permission(s))",
+  "erinium_rank_renewed.command.info.header": "Rang %s (%s)",
+  "erinium_rank_renewed.command.info.display": "  prefix : '%s'  suffix : '%s'  poids : %s",
+  "erinium_rank_renewed.command.info.flags": "  par défaut : %s  caché : %s  couleur : %s",
+  "erinium_rank_renewed.command.info.parents": "  parents : %s",
+  "erinium_rank_renewed.command.info.perm": "  %s = %s",
+  "erinium_rank_renewed.command.player.header": "Joueur %s",
+  "erinium_rank_renewed.command.player.rank": "  rang %s (reste : %s)"
+}

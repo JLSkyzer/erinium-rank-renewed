@@ -1,0 +1,22 @@
+{
+  "erinium_rank_renewed.command.not_ready": "Ranks are not loaded (see the server log).",
+  "erinium_rank_renewed.command.invalid": "Invalid: %s",
+  "erinium_rank_renewed.command.io_error": "Could not save: %s",
+  "erinium_rank_renewed.command.unknown_rank": "Unknown rank: %s",
+  "erinium_rank_renewed.command.created": "Rank '%s' created.",
+  "erinium_rank_renewed.command.deleted": "Rank '%s' deleted.",
+  "erinium_rank_renewed.command.updated": "Rank '%s' updated (%s).",
+  "erinium_rank_renewed.command.reloaded": "Reloaded %s rank(s).",
+  "erinium_rank_renewed.command.given": "Rank '%s' given to %s player(s).",
+  "erinium_rank_renewed.command.taken": "Rank '%s' removed from %s player(s).",
+  "erinium_rank_renewed.command.player_perm": "Permission '%s' updated for %s player(s).",
+  "erinium_rank_renewed.command.list.empty": "No rank defined.",
+  "erinium_rank_renewed.command.list.entry": "- %s (weight %s, %s permission(s))",
+  "erinium_rank_renewed.command.info.header": "Rank %s (%s)",
+  "erinium_rank_renewed.command.info.display": "  prefix: '%s'  suffix: '%s'  weight: %s",
+  "erinium_rank_renewed.command.info.flags": "  default: %s  hidden: %s  color: %s",
+  "erinium_rank_renewed.command.info.parents": "  parents: %s",
+  "erinium_rank_renewed.command.info.perm": "  %s = %s",
+  "erinium_rank_renewed.command.player.header": "Player %s",
+  "erinium_rank_renewed.command.player.rank": "  rank %s (remaining: %s)"
+}
