@@ -47,3 +47,6 @@ Feuille de route complète : voir `CLAUDE.md`.
 
 ## Avant publication
 - [ ] Remplir `mod_authors`, `mod_description`, choisir la licence, version semver
+  
+## EN ATTENTE : arrêter le serveur (bg2) et le client (bg3) dès que Killian le demande (stop_background bg2 / bg3). Ne pas les couper avant.  
+Tests à faire par Killian : gamemode blanc (non-OP + true), rouge (OP + false), chat prefix/suffix, TAB prefix+pseudo. 
