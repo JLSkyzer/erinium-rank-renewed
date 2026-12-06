@@ -34,8 +34,16 @@ Feuille de route complète : voir `CLAUDE.md`.
 - [x] Rafraîchissement à la connexion et sur `RankChangedEvent`
 - [ ] Vérifier en jeu : suffix absent du TAB, présent dans le chat
 
+## Étape 5 — Blanc/rouge des commandes (CODÉ, démarrage serveur vérifié, comportement NON testé avec un joueur)
+- [x] `CommandModMapping` (table modid, `config/erinium_rank_renewed/command_mapping.json`) + 6 tests
+- [x] `CommandPermissionHandler` : wrapper de requirement (`<modid>.command.<nom>`), `sendCommands` sur changement
+- [x] `RequirementAccess` (réflexion) à la place du Mixin : Mixin inapplicable à Brigadier (ClassCastException constatée)
+- [x] `runServer` : 84 commandes enveloppées, aucune erreur
+- [ ] Vérifier avec un client : OP + `minecraft.command.gamemode=true` blanc ; commande ouverte + false rouge
+- [ ] Les sous-commandes ne sont pas filtrées individuellement (seule la racine l'est)
+
 ## Prochaine étape
-- [ ] Étape 5 : wrapper des requirements de commandes (Mixin) + mapping des modids
+- [ ] Étape 6 : réseau (synchro client) + publication
 
 ## Avant publication
 - [ ] Remplir `mod_authors`, `mod_description`, choisir la licence, version semver
