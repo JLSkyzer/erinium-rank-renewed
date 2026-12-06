@@ -10,12 +10,19 @@ Feuille de route complète : voir `CLAUDE.md`.
 - [x] `RankStorage` (un fichier par rang, écriture atomique, fichier corrompu ignoré)
 - [x] JUnit 5 ajouté ; 14 tests verts
 
-## Restant de l'étape 1
-- [ ] Brancher `RankStorage` au cycle de vie serveur (`ServerStartingEvent`, dossier `<world>/erinium_rank/ranks`) — avec `RankManager` (étape 2)
-- [ ] Stockage des rangs par joueur (`players.json`, expiration)
+## Fin étape 1 (FAIT)
+- [x] `PlayerData` + `PlayerDataStorage` (`players.json`, expiration, fichier corrompu = erreur, jamais écrasé)
+- [x] Branchement serveur : `ServerLifecycle` (`<world>/erinium_rank/`) — si le chargement échoue, le mod reste inactif
+
+## Étape 2 — Résolution + API (FAIT, 52 tests)
+- [x] `PermissionResolver` (joueur > weight > parents ; spécifique > wildcard ; false l'emporte ; cache)
+- [x] `RankManager` (CRUD, cycles, suppression en cascade, expiration, listeners)
+- [x] API publique : `RankAPI`, `PermissionKey<T>`, `PermissionKeys` (registre), `RankInfo`, SPI `RankProvider`
+- [ ] Événements Forge `RankChangedEvent` / `PermissionChangedEvent` (à brancher sur `RankManager.ChangeListener`)
+- [ ] Non vérifié en jeu (`runServer` pas lancé)
 
 ## Prochaine étape
-- [ ] Étape 2 : résolution des permissions (une classe, testée) + API publique
+- [ ] Étape 3 : commande `/rank`
 
 ## Avant publication
 - [ ] Remplir `mod_authors`, `mod_description`, choisir la licence, version semver
