@@ -107,7 +107,7 @@ class RankManagerTest {
         assertTrue(m.getBoolean(player, "x.y", false));
 
         List<UUID> notified = new ArrayList<>();
-        m.addListener(notified::add);
+        m.addListener((u, k) -> notified.add(u));
         clock.set(2000);
         assertFalse(m.getBoolean(player, "x.y", false), "expiré dès l'instant d'expiration");
         assertEquals(List.of(player), m.purgeExpired());
@@ -119,10 +119,11 @@ class RankManagerTest {
     @Test
     void listenerFiredOnChanges() throws IOException {
         RankManager m = newManager();
-        List<UUID> events = new ArrayList<>();
-        m.addListener(events::add);
+        List<String> events = new ArrayList<>();
+        m.addListener((u, k) -> events.add(k + ":" + u));
         m.createRank(Rank.builder("a").build());
         m.giveRank(player, "a", null);
-        assertEquals(java.util.Arrays.asList(null, player), events);
+        m.setOverride(player, "x.y", PermissionValue.ofBoolean(true));
+        assertEquals(List.of("DEFINITIONS:null", "PLAYER_RANKS:" + player, "PLAYER_PERMISSIONS:" + player), events);
     }
 }

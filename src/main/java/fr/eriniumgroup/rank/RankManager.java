@@ -28,7 +28,17 @@ public final class RankManager {
 
     /** Notification de changement. {@code player == null} : changement global (rang modifié, rechargement). */
     public interface ChangeListener {
-        void onChange(UUID player);
+        void onChange(UUID player, Kind kind);
+    }
+
+    /** Nature d'un changement. */
+    public enum Kind {
+        /** Rangs (re)chargés, créés, modifiés ou supprimés : concerne tous les joueurs. */
+        DEFINITIONS,
+        /** Attribution ou retrait d'un rang (y compris expiration) pour un joueur. */
+        PLAYER_RANKS,
+        /** Surcharge de permission propre à un joueur. */
+        PLAYER_PERMISSIONS
     }
 
     private final RankStorage rankStorage;
@@ -73,7 +83,7 @@ public final class RankManager {
         ranks = map;
         players = Map.copyOf(loadedPlayers);
         resolver.setRanks(map.values());
-        fire(null);
+        fire(null, Kind.DEFINITIONS);
     }
 
     // ------------------------------------------------------------ rangs
@@ -110,7 +120,7 @@ public final class RankManager {
         rankStorage.save(rank);
         ranks = next;
         resolver.setRanks(next.values());
-        fire(null);
+        fire(null, Kind.DEFINITIONS);
     }
 
     /** Supprime un rang ; il est retiré des parents des autres rangs et des attributions joueurs. */
@@ -137,7 +147,7 @@ public final class RankManager {
         ranks = next;
         players = Map.copyOf(nextPlayers);
         resolver.setRanks(next.values());
-        fire(null);
+        fire(null, Kind.DEFINITIONS);
     }
 
     private static boolean hasCycle(Map<String, Rank> all, String start) {
@@ -167,28 +177,28 @@ public final class RankManager {
     /** Donne un rang (remplace une éventuelle attribution existante). {@code expiresAt} null = permanent. */
     public synchronized void giveRank(UUID player, String rankId, Long expiresAt) throws IOException {
         if (!ranks.containsKey(rankId)) throw new IllegalArgumentException("Rang inconnu : " + rankId);
-        updatePlayer(player, playerData(player).withRank(rankId, expiresAt));
+        updatePlayer(player, playerData(player).withRank(rankId, expiresAt), Kind.PLAYER_RANKS);
     }
 
     public synchronized void removeRank(UUID player, String rankId) throws IOException {
-        updatePlayer(player, playerData(player).withoutRank(rankId));
+        updatePlayer(player, playerData(player).withoutRank(rankId), Kind.PLAYER_RANKS);
     }
 
     public synchronized void setOverride(UUID player, String node, PermissionValue value) throws IOException {
-        updatePlayer(player, playerData(player).withOverride(node, value));
+        updatePlayer(player, playerData(player).withOverride(node, value), Kind.PLAYER_PERMISSIONS);
     }
 
     public synchronized void unsetOverride(UUID player, String node) throws IOException {
-        updatePlayer(player, playerData(player).withoutOverride(node));
+        updatePlayer(player, playerData(player).withoutOverride(node), Kind.PLAYER_PERMISSIONS);
     }
 
-    private void updatePlayer(UUID player, PlayerData data) throws IOException {
+    private void updatePlayer(UUID player, PlayerData data, Kind kind) throws IOException {
         Map<UUID, PlayerData> next = new LinkedHashMap<>(players);
         if (data.isEmpty()) next.remove(player);
         else next.put(player, data);
         playerStorage.save(next);
         players = Map.copyOf(next);
-        fire(player);
+        fire(player, kind);
     }
 
     /**
@@ -215,7 +225,7 @@ public final class RankManager {
         if (affected.isEmpty()) return affected;
         playerStorage.save(next);
         players = Map.copyOf(next);
-        affected.forEach(this::fire);
+        affected.forEach(u -> fire(u, Kind.PLAYER_RANKS));
         return affected;
     }
 
@@ -237,7 +247,7 @@ public final class RankManager {
         return resolver.resolve(playerData(player), now(), node);
     }
 
-    private void fire(UUID player) {
-        for (ChangeListener l : listeners) l.onChange(player);
+    private void fire(UUID player, Kind kind) {
+        for (ChangeListener l : listeners) l.onChange(player, kind);
     }
 }

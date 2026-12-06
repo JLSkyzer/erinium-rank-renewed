@@ -18,7 +18,7 @@ Feuille de route complète : voir `CLAUDE.md`.
 - [x] `PermissionResolver` (joueur > weight > parents ; spécifique > wildcard ; false l'emporte ; cache)
 - [x] `RankManager` (CRUD, cycles, suppression en cascade, expiration, listeners)
 - [x] API publique : `RankAPI`, `PermissionKey<T>`, `PermissionKeys` (registre), `RankInfo`, SPI `RankProvider`
-- [ ] Événements Forge `RankChangedEvent` / `PermissionChangedEvent` (à brancher sur `RankManager.ChangeListener`)
+- [x] Événements Forge `RankChangedEvent` / `PermissionChangedEvent` + purge des rangs expirés toutes les 10 s (`ServerLifecycle`)
 - [ ] Non vérifié en jeu (`runServer` pas lancé)
 
 ## Prochaine étape
