@@ -1,27 +1,28 @@
-# Démarrage
+# Getting started
 
-## Prérequis
+## Requirements
 
-- Minecraft **1.20.1**, Forge **47.x** ou plus récent (série 1.20.1), Java 17.
-- Le mod est nécessaire côté **serveur**. Il décide de tout : le client ne fait qu'afficher.
+- Minecraft **1.20.1**, Forge **47.x** or newer (1.20.1 series), Java 17.
+- The mod is required on the **server**. It decides everything: the client only displays.
 
 ## Installation
 
-Déposer le jar dans le dossier `mods/` du serveur, puis démarrer. Au premier lancement, le mod crée :
+Drop the jar in the server's `mods/` folder, then start. On first launch the mod creates:
 
-| Chemin | Rôle |
+| Path | Purpose |
 |---|---|
-| `<monde>/erinium_rank/ranks/<id>.json` | un fichier par rang |
-| `<monde>/erinium_rank/players.json` | rangs et permissions propres à chaque joueur |
-| `config/erinium_rank_renewed/command_mapping.json` | table commande → mod (voir [Permissions](permissions.md)) |
+| `<world>/erinium_rank/ranks/<id>.json` | one file per rank |
+| `<world>/erinium_rank/players.json` | ranks and permissions specific to each player |
+| `config/erinium_rank_renewed/command_mapping.json` | command → mod table (see [Permissions](permissions.md)) |
 
-Les rangs sont stockés **dans le monde** : copier le monde copie les rangs.
+Ranks are stored **in the world**: copying the world copies the ranks.
 
-> Le mod ne crée **aucun rang** tout seul. Il faut en créer au moins un.
+!!! warning
+    The mod creates **no rank** by itself. You must create at least one.
 
-## Premier rang
+## First rank
 
-En étant OP (niveau 4) :
+As an OP (level 4):
 
 ```
 /rank create vip 10
@@ -30,37 +31,37 @@ En étant OP (niveau 4) :
 /rank give Steve vip
 ```
 
-Résultat :
+Result:
 
-- **Chat** : `[VIP] Steve *: bonjour`
-- **TAB** : `[VIP] Steve` (jamais de suffixe)
+- **Chat**: `[VIP] Steve *: hello`
+- **TAB**: `[VIP] Steve` (never the suffix)
 
-Pour qu'un rang s'applique à **tous** les joueurs, sans attribution, le marquer comme rang par défaut :
+To apply a rank to **every** player without assigning it, mark it as the default rank:
 
 ```
-/rank set joueur default true
+/rank set player default true
 ```
 
-## Donner accès à une commande
+## Granting access to a command
 
 ```
 /rank perm set vip minecraft.command.gamemode true
 ```
 
-Un joueur `vip` non-OP voit `/gamemode` en blanc avec autocomplétion. Pour retirer une commande à un joueur, même OP :
+A non-OP `vip` sees `/gamemode` in white with autocompletion. To remove a command from a player, even an OP:
 
 ```
 /rank perm set vip minecraft.command.gamemode false
 ```
 
-La commande devient rouge pour lui.
+The command turns red for them.
 
-## Sauvegarde et rechargement
+## Saving and reloading
 
-Les fichiers JSON peuvent être édités à la main. Appliquer les changements sans redémarrer :
+The JSON files can be edited by hand. Apply changes without restarting:
 
 ```
 /rank reload
 ```
 
-Un fichier de rang invalide est signalé dans les logs et ignoré ; les autres rangs se chargent. Un `players.json` corrompu n'est jamais écrasé : le mod reste inactif et le dit dans les logs.
+An invalid rank file is reported in the logs and ignored; the other ranks still load. A corrupted `players.json` is never overwritten: the mod stays inactive and says so in the logs.

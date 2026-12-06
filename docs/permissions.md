@@ -1,64 +1,64 @@
 # Permissions
 
-Une permission est un **nœud** associé à une **valeur typée**.
+A permission is a **node** associated with a **typed value**.
 
 ```
-<modid>.<système>.<sous-système>... = valeur
+<modid>.<system>.<subsystem>... = value
 ```
 
-Le nœud est en minuscules `[a-z0-9_]`, segments séparés par des points. `*` sert de joker (`monmod.home.*`).
+The node is lowercase `[a-z0-9_]`, segments separated by dots. `*` is a wildcard (`mymod.home.*`).
 
-## Types de valeur
+## Value types
 
-| Type | Exemple |
+| Type | Example |
 |---|---|
 | `boolean` | `true` |
 | `int` | `5` |
 | `double` | `1.5` |
 | `float` | `0.25` |
 | `string` | `"nether"` |
-| `id` | `minecraft:diamond_sword` (item ou bloc) |
+| `id` | `minecraft:diamond_sword` (item or block) |
 
-## Résolution
+## Resolution
 
-Pour un joueur et un nœud, la valeur est cherchée dans cet ordre :
+For a player and a node, the value is looked up in this order:
 
-1. les permissions **propres au joueur** ;
-2. les **rangs** du joueur, du plus haut `weight` au plus bas, avec leurs parents ;
-3. sinon, la **valeur par défaut de l'appelant**.
+1. the player's **own permissions**;
+2. the player's **ranks**, from highest to lowest `weight`, with their parents;
+3. otherwise, the **caller's default value**.
 
-Règles :
+Rules:
 
-- un nœud **précis** l'emporte sur un joker (`monmod.home.max` bat `monmod.home.*`) ;
-- à égalité, `false` l'emporte ;
-- une valeur qui n'a pas le type attendu est ignorée au profit de la valeur par défaut.
+- a **specific** node beats a wildcard (`mymod.home.max` beats `mymod.home.*`);
+- on a tie, `false` wins;
+- a value that does not have the expected type is ignored in favour of the default value.
 
-Tant que les rangs ne sont pas chargés, ou si le chargement a échoué, toutes les lectures renvoient la valeur par défaut de l'appelant.
+While ranks are not loaded, or if loading failed, every read returns the caller's default value.
 
-## Commandes en blanc ou en rouge
+## White or red commands
 
-Le nœud d'une commande est `<modid>.command.<commande>` :
+A command's node is `<modid>.command.<command>`:
 
-| Nœud | Commande |
+| Node | Command |
 |---|---|
 | `minecraft.command.gamemode` | `/gamemode` |
 | `worldedit.command.set` | `//set` |
 
-- **`true`** : la commande est autorisée, même si elle est réservée aux OP. Elle apparaît en blanc avec autocomplétion.
-- **`false`** : la commande est refusée, même si elle est ouverte à tous. Elle apparaît en rouge.
-- **Aucun nœud** : la règle d'origine s'applique, rien ne change.
+- **`true`**: the command is allowed, even if reserved to OPs. It appears in white with autocompletion.
+- **`false`**: the command is denied, even if open to everyone. It appears in red.
+- **No node**: the original rule applies, nothing changes.
 
-Le serveur filtre l'arbre de commandes envoyé au client et le renvoie à chaque changement de rang ou de permission. Le client n'a rien à installer.
+The server filters the command tree sent to the client and resends it on every rank or permission change. The client needs to install nothing.
 
-### À savoir
+### Good to know
 
-- Seules les commandes **racine** sont filtrées, pas les sous-commandes.
-- La console et les command blocks ne sont pas concernés.
-- `/rank` suit le nœud `erinium_rank_renewed.command.rank`. Un OP garde l'accès tant qu'aucune permission ne le lui retire.
+- Only **root** commands are filtered, not subcommands.
+- The console and command blocks are not affected.
+- `/rank` follows the node `erinium_rank_renewed.command.rank`. An OP keeps access as long as no permission removes it.
 
-### Commandes de mods tiers
+### Third-party mod commands
 
-Brigadier ne dit pas de quel mod vient une commande. La table `config/erinium_rank_renewed/command_mapping.json` la renseigne :
+Brigadier does not say which mod a command comes from. The table `config/erinium_rank_renewed/command_mapping.json` provides that:
 
 ```json
 {
@@ -73,8 +73,8 @@ Brigadier ne dit pas de quel mod vient une commande. La table `config/erinium_ra
 }
 ```
 
-- `defaultModId` : mod attribué à toute commande absente de la table (vanilla).
-- `prefixes` : une commande dont le nom commence par ce préfixe (`/set` pour `//set`) appartient à ce mod ; le nœud est alors `<modid>.command.<nom sans préfixe>`.
-- `commands` : association explicite nom de commande → mod.
+- `defaultModId`: mod assigned to any command missing from the table (vanilla).
+- `prefixes`: a command whose name starts with this prefix (`/set` for `//set`) belongs to that mod; the node is then `<modid>.command.<name without prefix>`.
+- `commands`: explicit command name → mod mapping.
 
-Ajouter une ligne dans `commands` pour tout mod dont la commande doit avoir son nœud propre.
+Add a line to `commands` for any mod whose command must have its own node.

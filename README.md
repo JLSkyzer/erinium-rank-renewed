@@ -10,15 +10,16 @@ Mod **Forge 1.20.1** (Java 17) de **rangs** et de **permissions typées**, avec 
 
 > Le mod ne change rien tant qu'aucune permission n'est définie : sans nœud, le comportement vanilla reste celui d'origine.
 
-## Documentation
+## Documentation / Docs
 
-| Page | Contenu |
-|---|---|
-| [Démarrage](docs/getting-started.md) | Installation, premier rang, où sont les fichiers |
-| [Commande `/rank`](docs/commands.md) | Toutes les sous-commandes |
-| [Rangs](docs/ranks.md) | Champs, format JSON, couleurs, rangs temporaires |
-| [Permissions](docs/permissions.md) | Nœuds, types, règles de résolution, commandes en blanc/rouge |
-| [API pour développeurs](docs/api.md) | Lire une permission, déclarer des clés, événements |
+**Site (English / Français) : https://jlskyzer.github.io/erinium-rank-renewed/**
+
+Les sources sont dans [`docs/`](docs/) (`*.md` anglais, `*.fr.md` français). Aperçu local :
+
+```
+pip install mkdocs-material mkdocs-static-i18n
+python -m mkdocs serve
+```
 
 ## Compiler
 

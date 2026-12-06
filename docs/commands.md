@@ -1,51 +1,51 @@
-# Commande `/rank`
+# The `/rank` command
 
-Réservée aux OP de niveau 4. Les textes sont traduits (anglais et français).
+Reserved to level 4 OPs. Texts are translated (English and French).
 
-| Commande | Effet |
+| Command | Effect |
 |---|---|
-| `/rank list` | Liste les rangs |
-| `/rank info <rang>` | Détail d'un rang |
-| `/rank create <id> [weight]` | Crée un rang (poids 0 par défaut) |
-| `/rank delete <rang>` | Supprime un rang, et le retire de ses parents et des joueurs |
-| `/rank reload` | Relit les fichiers du disque |
-| `/rank set <rang> displayname <texte>` | Nom affiché |
-| `/rank set <rang> prefix <texte>` | Préfixe (chat et TAB) |
-| `/rank set <rang> suffix <texte>` | Suffixe (chat uniquement) |
-| `/rank set <rang> color <couleur>` | Couleur du pseudo |
-| `/rank set <rang> chatformat <texte>` | Format de chat propre au rang |
-| `/rank set <rang> weight <entier>` | Poids |
-| `/rank set <rang> default <true\|false>` | Rang appliqué à tous les joueurs |
-| `/rank set <rang> hidden <true\|false>` | Masque préfixe et suffixe |
-| `/rank set <rang> parents add <parent>` | Ajoute un parent |
-| `/rank set <rang> parents remove <parent>` | Retire un parent |
-| `/rank perm set <rang> <nœud> <valeur>` | Définit une permission du rang |
-| `/rank perm unset <rang> <nœud>` | Retire une permission du rang |
-| `/rank give <joueur> <rang> [durée]` | Donne un rang, éventuellement temporaire |
-| `/rank remove <joueur> <rang>` | Retire un rang |
-| `/rank player <joueur>` | Rangs et permissions d'un joueur |
-| `/rank player <joueur> set <nœud> <valeur>` | Permission propre au joueur |
-| `/rank player <joueur> unset <nœud>` | Retire cette permission |
+| `/rank list` | Lists the ranks |
+| `/rank info <rank>` | Details of a rank |
+| `/rank create <id> [weight]` | Creates a rank (weight 0 by default) |
+| `/rank delete <rank>` | Deletes a rank and removes it from parents and players |
+| `/rank reload` | Re-reads the files from disk |
+| `/rank set <rank> displayname <text>` | Display name |
+| `/rank set <rank> prefix <text>` | Prefix (chat and TAB) |
+| `/rank set <rank> suffix <text>` | Suffix (chat only) |
+| `/rank set <rank> color <colour>` | Name colour |
+| `/rank set <rank> chatformat <text>` | Rank-specific chat format |
+| `/rank set <rank> weight <integer>` | Weight |
+| `/rank set <rank> default <true\|false>` | Rank applied to every player |
+| `/rank set <rank> hidden <true\|false>` | Hides prefix and suffix |
+| `/rank set <rank> parents add <parent>` | Adds a parent |
+| `/rank set <rank> parents remove <parent>` | Removes a parent |
+| `/rank perm set <rank> <node> <value>` | Sets a rank permission |
+| `/rank perm unset <rank> <node>` | Removes a rank permission |
+| `/rank give <player> <rank> [duration]` | Gives a rank, optionally temporary |
+| `/rank remove <player> <rank>` | Removes a rank |
+| `/rank player <player>` | A player's ranks and permissions |
+| `/rank player <player> set <node> <value>` | Player-specific permission |
+| `/rank player <player> unset <node>` | Removes that permission |
 
-## Durées
+## Durations
 
-Unités : `s` secondes, `m` minutes, `h` heures, `d` jours, `w` semaines. Elles se combinent : `30m`, `12h`, `7d`, `1w2d12h`. La durée doit être strictement positive.
+Units: `s` seconds, `m` minutes, `h` hours, `d` days, `w` weeks. They can be combined: `30m`, `12h`, `7d`, `1w2d12h`. The duration must be strictly positive.
 
 ```
 /rank give Steve vip 7d
 ```
 
-Le rang expire tout seul ; la purge tourne toutes les 10 secondes.
+The rank expires by itself; the purge runs every 10 seconds.
 
-## Valeurs de permission
+## Permission values
 
-Pour `perm set` et `player set`, le type est déduit du texte saisi :
+For `perm set` and `player set`, the type is inferred from the text you type:
 
-| Saisie | Type |
+| Input | Type |
 |---|---|
 | `true`, `false` | `boolean` |
 | `5`, `-2` | `int` |
 | `1.5` | `double` |
 | `1.5f`, `2f` | `float` |
 | `minecraft:diamond` | `id` |
-| tout le reste | `string` |
+| anything else | `string` |

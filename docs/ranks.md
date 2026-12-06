@@ -1,26 +1,26 @@
-# Rangs
+# Ranks
 
-## Champs
+## Fields
 
-| Champ | Type | Défaut | Rôle |
+| Field | Type | Default | Role |
 |---|---|---|---|
-| `id` | texte `[a-z0-9_]+` | requis | identifiant, identique au nom du fichier |
-| `displayName` | texte | | nom affiché |
-| `prefix` | texte | vide | devant le pseudo, dans le chat **et** le TAB |
-| `suffix` | texte | vide | après le pseudo, dans le chat **uniquement** |
-| `weight` | entier | 0 | le rang de plus haut poids est le rang d'affichage |
-| `parents` | liste d'ids | vide | rangs dont celui-ci hérite des permissions |
-| `isDefault` | booléen | `false` | s'applique implicitement à tous les joueurs, sans attribution |
-| `color` | texte | vide | couleur du pseudo : nom Minecraft ou `#RRGGBB` |
-| `chatFormat` | texte | vide | format de chat propre au rang |
-| `hidden` | booléen | `false` | n'affiche ni préfixe ni suffixe |
-| `permissions` | objet | vide | nœud → valeur typée |
+| `id` | text `[a-z0-9_]+` | required | identifier, same as the file name |
+| `displayName` | text | | display name |
+| `prefix` | text | empty | before the name, in the chat **and** the TAB |
+| `suffix` | text | empty | after the name, in the chat **only** |
+| `weight` | integer | 0 | the highest-weight rank is the display rank |
+| `parents` | list of ids | empty | ranks whose permissions this one inherits |
+| `isDefault` | boolean | `false` | applies implicitly to every player, no assignment needed |
+| `color` | text | empty | name colour: Minecraft name or `#RRGGBB` |
+| `chatFormat` | text | empty | rank-specific chat format |
+| `hidden` | boolean | `false` | shows neither prefix nor suffix |
+| `permissions` | object | empty | node → typed value |
 
-Un champ absent prend sa valeur par défaut. Les cycles de parents sont refusés.
+A missing field takes its default value. Parent cycles are rejected.
 
-## Exemple de fichier
+## Example file
 
-`<monde>/erinium_rank/ranks/vip.json` :
+`<world>/erinium_rank/ranks/vip.json`:
 
 ```json
 {
@@ -33,25 +33,25 @@ Un champ absent prend sa valeur par défaut. Les cycles de parents sont refusés
   "isDefault": false,
   "color": "",
   "hidden": false,
-  "parents": ["joueur"],
+  "parents": ["player"],
   "permissions": {
     "minecraft.command.gamemode": { "type": "boolean", "value": true },
-    "monmod.home.max": { "type": "int", "value": 5 }
+    "mymod.home.max": { "type": "int", "value": 5 }
   }
 }
 ```
 
-Les types acceptés pour `type` sont ceux listés dans [Permissions](permissions.md). Un fichier d'un `formatVersion` plus récent que celui du mod est refusé.
+The accepted `type` values are those listed in [Permissions](permissions.md). A file with a `formatVersion` newer than the mod's is rejected.
 
-## Couleurs
+## Colours
 
-Le préfixe et le suffixe acceptent :
+Prefix and suffix accept:
 
-- les codes classiques : `&a`, `&6`, `&l`…
-- les couleurs hexadécimales : `&#RRGGBB`.
+- classic codes: `&a`, `&6`, `&l`…
+- hexadecimal colours: `&#RRGGBB`.
 
-## Plusieurs rangs et rangs temporaires
+## Multiple ranks and temporary ranks
 
-Un joueur peut avoir plusieurs rangs. Leurs permissions se combinent selon les [règles de résolution](permissions.md#résolution). Le rang d'affichage est celui de plus haut poids. Un rang donné avec une durée expire seul.
+A player can have several ranks. Their permissions combine according to the [resolution rules](permissions.md#resolution). The display rank is the one with the highest weight. A rank given with a duration expires by itself.
 
-Un joueur sans rang (et sans rang par défaut) garde les noms vanilla dans le chat et le TAB.
+A player with no rank (and no default rank) keeps the vanilla names in the chat and the TAB.

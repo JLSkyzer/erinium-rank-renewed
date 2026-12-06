@@ -1,15 +1,16 @@
-# API pour développeurs
+# Developer API
 
-L'API est dans le package `fr.eriniumgroup.api`. Elle ne dépend d'aucun package interne du mod, et sa version suit le versionnage sémantique (`RankAPI.API_VERSION`, actuellement `1.0.0`). Une rupture de signature n'arrive qu'avec une version majeure.
+The API lives in the `fr.eriniumgroup.api` package. It depends on no internal package of the mod, and its version follows semantic versioning (`RankAPI.API_VERSION`, currently `1.0.0`). A signature break only happens with a major version.
 
-> Elle s'utilise **côté serveur** : c'est le serveur qui décide.
+!!! note
+    It is meant for **server side** use: the server decides.
 
-## Dépendre du mod
+## Depending on the mod
 
-Le mod n'est pas encore publié sur un dépôt Maven. En attendant, déclarer le jar de la release en `compileOnly` (ou via un `flatDir`/`files`), et ajouter la dépendance dans votre `mods.toml` :
+The mod is not yet published to a Maven repository. Meanwhile, declare the release jar as `compileOnly` (or through a `flatDir`/`files`), and add the dependency in your `mods.toml`:
 
 ```toml
-[[dependencies.monmod]]
+[[dependencies.mymod]]
     modId="erinium_rank_renewed"
     mandatory=true
     versionRange="[1,)"
@@ -17,65 +18,65 @@ Le mod n'est pas encore publié sur un dépôt Maven. En attendant, déclarer le
     side="BOTH"
 ```
 
-Mettre `mandatory=false` si votre mod doit fonctionner sans lui : dans ce cas, n'appelez l'API que si `ModList.get().isLoaded("erinium_rank_renewed")`.
+Set `mandatory=false` if your mod must work without it: in that case, only call the API if `ModList.get().isLoaded("erinium_rank_renewed")`.
 
-## Déclarer une permission
+## Declaring a permission
 
-Une `PermissionKey<T>` porte le nœud, le type, la valeur par défaut et une description. Le registre `PermissionKeys` les rend visibles pour l'autocomplétion de `/rank`.
+A `PermissionKey<T>` carries the node, the type, the default value and a description. The `PermissionKeys` registry makes them visible for `/rank` autocompletion.
 
 ```java
-public final class MesPermissions {
+public final class MyPermissions {
     public static final PermissionKey<Boolean> ZONE_ACCESS =
-            PermissionKeys.register(PermissionKey.bool("monmod.zone.spawn.access", true, "Entrer dans le spawn"));
+            PermissionKeys.register(PermissionKey.bool("mymod.zone.spawn.access", true, "Enter the spawn"));
 
     public static final PermissionKey<Integer> HOME_MAX =
-            PermissionKeys.register(PermissionKey.integer("monmod.home.max", 1, "Nombre maximum de homes"));
+            PermissionKeys.register(PermissionKey.integer("mymod.home.max", 1, "Maximum number of homes"));
 
-    private MesPermissions() {}
+    private MyPermissions() {}
 }
 ```
 
-Constructeurs disponibles : `bool`, `integer`, `doubleKey`, `floatKey`, `string`, `id` (valeur de type `ResourceLocation`, pour un item ou un bloc).
+Available constructors: `bool`, `integer`, `doubleKey`, `floatKey`, `string`, `id` (value of type `ResourceLocation`, for an item or a block).
 
-Réenregistrer un nœud avec le même type est sans effet ; avec un autre type, une `IllegalArgumentException` est levée.
+Re-registering a node with the same type has no effect; with another type, an `IllegalArgumentException` is thrown.
 
-## Lire une permission
+## Reading a permission
 
 ```java
-int max = RankAPI.get(player, MesPermissions.HOME_MAX);
+int max = RankAPI.get(player, MyPermissions.HOME_MAX);
 
-if (!RankAPI.hasPermission(player, "monmod.zone.spawn.access", true)) {
-    // refuser l'entrée
+if (!RankAPI.hasPermission(player, "mymod.zone.spawn.access", true)) {
+    // deny entry
 }
 ```
 
-- `get` renvoie la valeur résolue, sinon `defaultValue()` de la clé. Jamais `null`.
-- `hasPermission(player, node, def)` est un raccourci booléen ; `def` est renvoyé si le nœud n'est défini nulle part.
-- Les méthodes acceptent un `Player` ou un `UUID`.
+- `get` returns the resolved value, otherwise the key's `defaultValue()`. Never `null`.
+- `hasPermission(player, node, def)` is a boolean shortcut; `def` is returned if the node is defined nowhere.
+- The methods accept a `Player` or a `UUID`.
 
-Choisissez la valeur par défaut pour que **sans le mod de rangs, rien ne change** : c'est la règle de base de l'écosystème.
+Pick the default value so that **without the rank mod, nothing changes**: this is the base rule of the ecosystem.
 
-## Lire les rangs
+## Reading ranks
 
 ```java
-Optional<RankInfo> principal = RankAPI.getRank(player);   // rang d'affichage (plus haut poids)
-List<RankInfo> tous = RankAPI.getRanks(player);           // du plus haut poids au plus bas
+Optional<RankInfo> main = RankAPI.getRank(player);   // display rank (highest weight)
+List<RankInfo> all = RankAPI.getRanks(player);       // highest weight to lowest
 ```
 
-`RankInfo` est un `record` : `id`, `displayName`, `prefix`, `suffix`, `weight`, `color`.
+`RankInfo` is a `record`: `id`, `displayName`, `prefix`, `suffix`, `weight`, `color`.
 
-`RankAPI.isReady()` indique si les rangs sont chargés.
+`RankAPI.isReady()` tells whether the ranks are loaded.
 
-## Événements
+## Events
 
-Postés sur `MinecraftForge.EVENT_BUS`, côté serveur, non annulables.
+Posted on `MinecraftForge.EVENT_BUS`, server side, not cancellable.
 
-| Événement | Quand |
+| Event | When |
 |---|---|
-| `RankChangedEvent` | rangs d'un joueur modifiés (attribution, retrait, expiration) ou définition des rangs modifiée |
-| `PermissionChangedEvent` | permissions effectives d'un joueur susceptibles d'avoir changé |
+| `RankChangedEvent` | a player's ranks changed (assignment, removal, expiry) or the rank definitions changed |
+| `PermissionChangedEvent` | a player's effective permissions may have changed |
 
-`getPlayer()` renvoie l'`UUID` concerné, ou `null` si tous les joueurs peuvent l'être.
+`getPlayer()` returns the `UUID` concerned, or `null` if every player may be affected.
 
 ```java
 @SubscribeEvent
@@ -85,10 +86,10 @@ public void onPermissionChanged(PermissionChangedEvent e) {
 }
 ```
 
-Servez-vous-en pour invalider un cache qui dépend de `RankAPI`.
+Use them to invalidate a cache that depends on `RankAPI`.
 
-## Bonnes pratiques
+## Best practices
 
-- Ne mettez jamais de décision de sécurité côté client.
-- Ne conservez pas le résultat d'une lecture sans écouter `PermissionChangedEvent`.
-- Ne tapez pas dans `fr.eriniumgroup` hors `api` : ces classes peuvent changer sans préavis.
+- Never put a security decision on the client side.
+- Do not keep the result of a read without listening to `PermissionChangedEvent`.
+- Do not reach into `fr.eriniumgroup` outside `api`: those classes may change without notice.

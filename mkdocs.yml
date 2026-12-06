@@ -1,0 +1,66 @@
+site_name: Erinium Rank Renewed
+site_description: Forge 1.20.1 ranks and typed permissions mod with a public API
+site_url: https://jlskyzer.github.io/erinium-rank-renewed/
+repo_url: https://github.com/JLSkyzer/erinium-rank-renewed
+repo_name: JLSkyzer/erinium-rank-renewed
+edit_uri: edit/master/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: deep purple
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - scheme: slate
+      primary: deep purple
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+          site_name: Erinium Rank Renewed
+          nav_translations: {}
+        - locale: fr
+          name: Français
+          build: true
+          site_name: Erinium Rank Renewed
+          nav_translations:
+            Home: Accueil
+            Getting started: Démarrage
+            The /rank command: Commande /rank
+            Ranks: Rangs
+            Permissions: Permissions
+            Developer API: API développeurs
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - The /rank command: commands.md
+  - Ranks: ranks.md
+  - Permissions: permissions.md
+  - Developer API: api.md
