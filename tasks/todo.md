@@ -62,3 +62,9 @@ Feuille de route complète : voir `CLAUDE.md`.
 ## Tests à faire par Killian (avec un client)
 Vu le 2026-12-08 en solo : message de connexion « [Admin] Dev # » (prefix + suffix appliqués au nom).
 Tests à faire par Killian : gamemode blanc (non-OP + true), rouge (OP + false), chat prefix/suffix, TAB prefix+pseudo. 
+
+## Publication 1.0.1 (08/12/2026)
+- [x] CurseForge : projet 1862265 créé, fichier 1.0.1 envoyé (en traitement puis modération)
+- [x] Modrinth : projet `erinium-rank-renewed`, version 1.0.1, déclaration « contenu généré par IA » (validée par Killian), soumis à la modération
+- [ ] Resserrer `versionRange` Minecraft dans `mods.toml` (`[1.20.1,1.21)` → `[1.20.1]`) : Modrinth en déduit 1.20.1 à 1.20.6
+- [ ] Suivre les deux modérations ; ajouter une image de galerie (suggestion Modrinth)
