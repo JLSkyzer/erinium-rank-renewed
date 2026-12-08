@@ -1,6 +1,6 @@
 # Developer API
 
-The API lives in the `fr.eriniumgroup.api` package. It depends on no internal package of the mod, and its version follows semantic versioning (`RankAPI.API_VERSION`, currently `1.0.0`). A signature break only happens with a major version.
+The API lives in the `fr.eriniumgroup.api` package. It depends on no internal package of the mod, and its version follows semantic versioning (`RankAPI.API_VERSION`, currently `1.1.0`). A signature break only happens with a major version.
 
 !!! note
     It is meant for **server side** use: the server decides.
@@ -87,6 +87,26 @@ public void onPermissionChanged(PermissionChangedEvent e) {
 ```
 
 Use them to invalidate a cache that depends on `RankAPI`.
+
+## Client side (display only)
+
+The server sends each player their own ranks and permissions when they join and after every change
+(rank given or removed, expiry, permission edit). Read them on the client with `ClientRankAPI`,
+for the **local player only**:
+
+```java
+if (ClientRankAPI.hasPermission("mymod.zone.spawn.enter", false)) { /* show the button */ }
+int max = ClientRankAPI.get(HOME_MAX);
+Optional<RankInfo> rank = ClientRankAPI.getRank();
+```
+
+Same resolution rules as the server. Until something is received (server without the mod, during
+login, after disconnecting), every method returns the caller's default; `ClientRankAPI.isReady()` tells
+which. `ClientRanksSyncedEvent` is posted on `MinecraftForge.EVENT_BUS`, client side, after each update:
+use it to refresh a screen.
+
+A modified client can fake these values: use them for GUIs and rendering, never to allow an action.
+The client-side copy needs the mod on the client too; the network channel is declared optional, so a client without the mod is not refused because of it.
 
 ## Best practices
 

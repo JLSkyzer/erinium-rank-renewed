@@ -3,6 +3,7 @@ package fr.eriniumgroup.rank;
 import fr.eriniumgroup.api.PermissionKey;
 import fr.eriniumgroup.api.RankInfo;
 import fr.eriniumgroup.api.RankProvider;
+import fr.eriniumgroup.permission.PermissionResolver;
 import fr.eriniumgroup.permission.PermissionValue;
 import net.minecraft.resources.ResourceLocation;
 
@@ -34,15 +35,20 @@ public final class ManagerRankProvider implements RankProvider {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public <T> T get(UUID player, PermissionKey<T> key) {
+        return typed(manager.resolver(), manager.playerData(player), manager.now(), key);
+    }
+
+    /** Valeur typée d'une clé (partagée avec le fournisseur client) ; jamais {@code null}. */
+    @SuppressWarnings("unchecked")
+    static <T> T typed(PermissionResolver resolver, PlayerData data, long now, PermissionKey<T> key) {
         PermissionValue.Type type = PermissionValue.Type.valueOf(key.type().name());
-        Optional<PermissionValue> resolved = manager.resolve(player, key.node());
+        Optional<PermissionValue> resolved = resolver.resolve(data, now, key.node());
         if (resolved.isEmpty()) return key.defaultValue();
         PermissionValue v = resolved.get();
         if (v.type() != type) {
             // type incohérent : le résolveur avertit une fois, on retourne le défaut
-            return manager.resolver().get(manager.playerData(player), manager.now(), key.node(), type, key.defaultValue());
+            return resolver.get(data, now, key.node(), type, key.defaultValue());
         }
         if (type == PermissionValue.Type.ID) {
             ResourceLocation id = ResourceLocation.tryParse((String) v.value());

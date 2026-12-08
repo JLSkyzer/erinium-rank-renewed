@@ -4,11 +4,14 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). L'API publiqu
 
 ## [Non publié]
 
-### API (`fr.eriniumgroup.api`, version 1.0.0)
+### API (`fr.eriniumgroup.api`, version 1.1.0)
+- `ClientRankAPI` : rangs et permissions du joueur local côté client (affichage uniquement), mis à jour à la connexion et à chaque changement ; `ClientRanksSyncedEvent`.
 - `RankAPI` : `get(player, PermissionKey)`, `hasPermission`, `getRank`, `getRanks` (retournent la valeur par défaut de l'appelant tant que les rangs ne sont pas chargés).
 - `PermissionKey<T>` (`bool`, `integer`, `doubleKey`, `floatKey`, `string`, `id`) et registre `PermissionKeys`.
 - `RankInfo`, SPI `RankProvider`.
 - Événements Forge `RankChangedEvent` et `PermissionChangedEvent`.
 
 ### Interne
+- Synchronisation serveur → client (`SimpleChannel` optionnel des deux côtés, instantané JSON des rangs effectifs + parents et des surcharges du joueur).
+- `gradlew runClient -PquickPlayWorld=<monde>` ouvre directement un monde solo (tests sans clic).
 - Modèle `Rank`, stockage JSON (un fichier par rang + `players.json`), résolveur de permissions, `RankManager`.

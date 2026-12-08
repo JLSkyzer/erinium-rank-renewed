@@ -12,6 +12,7 @@ public class Erinium_rank_renewed {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public Erinium_rank_renewed() {
+        fr.eriniumgroup.network.RankNetwork.register();
         LOGGER.info("Erinium Rank Renewed chargé");
     }
 }

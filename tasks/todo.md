@@ -42,11 +42,20 @@ Feuille de route complète : voir `CLAUDE.md`.
 - [ ] Vérifier avec un client : OP + `minecraft.command.gamemode=true` blanc ; commande ouverte + false rouge
 - [ ] Les sous-commandes ne sont pas filtrées individuellement (seule la racine l'est)
 
+## Étape 6 — Synchro client (FAIT, vérifié en jeu en solo)
+- [x] `PlayerSnapshot` (rangs effectifs + parents, surcharges) + `SnapshotRankProvider` : même résolveur que le serveur ; 5 tests
+- [x] `ClientRankAPI` + `ClientRanksSyncedEvent` (API 1.1.0), effacé à la déconnexion
+- [x] `RankNetwork` (`acceptMissingOr`), `PermissionSync` (connexion + `PermissionChangedEvent`)
+- [x] En jeu (solo, `-PquickPlayWorld`) : synchro à la connexion `[admin, vip, joueur]`, puis à l'expiration d'admin `[vip, joueur]`
+- [ ] Non vérifié sur serveur dédié avec un vrai client (le quick play multijoueur échoue au login, voir lessons) ni avec un client sans le mod
+- [x] Rangs temporaires et événements : déjà faits à l'étape 2
+
 ## Prochaine étape
-- [ ] Étape 6 : réseau (synchro client) + publication
+- [ ] Publication (voir « Avant publication »)
 
 ## Avant publication
 - [ ] Remplir `mod_authors`, `mod_description`, choisir la licence, version semver
   
-## EN ATTENTE : arrêter le serveur (bg2) et le client (bg3) dès que Killian le demande (stop_background bg2 / bg3). Ne pas les couper avant.  
+## Tests à faire par Killian (avec un client)
+Vu le 2026-12-08 en solo : message de connexion « [Admin] Dev # » (prefix + suffix appliqués au nom).
 Tests à faire par Killian : gamemode blanc (non-OP + true), rouge (OP + false), chat prefix/suffix, TAB prefix+pseudo. 

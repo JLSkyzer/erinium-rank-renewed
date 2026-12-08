@@ -1,6 +1,6 @@
 # API pour développeurs
 
-L'API est dans le package `fr.eriniumgroup.api`. Elle ne dépend d'aucun package interne du mod, et sa version suit le versionnage sémantique (`RankAPI.API_VERSION`, actuellement `1.0.0`). Une rupture de signature n'arrive qu'avec une version majeure.
+L'API est dans le package `fr.eriniumgroup.api`. Elle ne dépend d'aucun package interne du mod, et sa version suit le versionnage sémantique (`RankAPI.API_VERSION`, actuellement `1.1.0`). Une rupture de signature n'arrive qu'avec une version majeure.
 
 > Elle s'utilise **côté serveur** : c'est le serveur qui décide.
 
@@ -86,6 +86,26 @@ public void onPermissionChanged(PermissionChangedEvent e) {
 ```
 
 Servez-vous-en pour invalider un cache qui dépend de `RankAPI`.
+
+## Côté client (affichage uniquement)
+
+Le serveur envoie à chaque joueur ses propres rangs et permissions à la connexion et après chaque
+changement (rang donné ou retiré, expiration, permission modifiée). Lisez-les côté client avec
+`ClientRankAPI`, **pour le joueur local uniquement** :
+
+```java
+if (ClientRankAPI.hasPermission("mymod.zone.spawn.enter", false)) { /* afficher le bouton */ }
+int max = ClientRankAPI.get(HOME_MAX);
+Optional<RankInfo> rank = ClientRankAPI.getRank();
+```
+
+Mêmes règles de résolution que le serveur. Tant que rien n'est reçu (serveur sans le mod, connexion en
+cours, après déconnexion), chaque méthode retourne la valeur par défaut de l'appelant ;
+`ClientRankAPI.isReady()` permet de le savoir. `ClientRanksSyncedEvent` est posté sur
+`MinecraftForge.EVENT_BUS`, côté client, après chaque mise à jour : servez-vous-en pour rafraîchir un écran.
+
+Un client modifié peut falsifier ces valeurs : utilisez-les pour les GUI et le rendu, jamais pour
+autoriser une action. La copie côté client demande aussi le mod sur le client ; le canal réseau est déclaré optionnel, un client sans le mod n'est donc pas refusé à cause de lui.
 
 ## Bonnes pratiques
 

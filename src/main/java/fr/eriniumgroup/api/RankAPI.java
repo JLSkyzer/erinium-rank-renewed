@@ -17,7 +17,7 @@ import java.util.UUID;
 public final class RankAPI {
 
     /** Version sémantique de l'API (rupture de signature = version majeure). */
-    public static final String API_VERSION = "1.0.0";
+    public static final String API_VERSION = "1.1.0";
 
     private static volatile RankProvider provider;
 
