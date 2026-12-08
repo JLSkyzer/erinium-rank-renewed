@@ -56,8 +56,8 @@ Feuille de route complète : voir `CLAUDE.md`.
 ## Avant publication
 - [x] `mod_authors`, `mod_description`, licence MIT, version 1.0.0, nom affiché
 - [x] `maven-publish` (jar réobfusqué + sources, POM sans dépendance) ; vérifié par `publishToMavenLocal` + un mod consommateur `fg.deobf` qui compile
-- [ ] Jeton Reposilite `erinium-rank` (route `/releases/fr/eriniumgroup` en écriture) à créer, puis `gradlew publish` et vérifier la résolution depuis maven.eriniumlab.com
-- [ ] Logo : proposition `tools/logo.py` envoyée à Killian, en attente de son avis ; ensuite `logoFile` dans `mods.toml`
+- [x] 1.0.0 publiée sur maven.eriniumlab.com (jeton `erinium-rank` créé par Killian) ; jar servi identique à `build/libs` (sha1), mod consommateur compilé en ne déclarant que ce dépôt
+- [x] Logo validé par Killian : `src/main/resources/erinium_rank_renewed.png` + `logoFile` (sera dans la prochaine version publiée)
   
 ## Tests à faire par Killian (avec un client)
 Vu le 2026-12-08 en solo : message de connexion « [Admin] Dev # » (prefix + suffix appliqués au nom).

@@ -4,6 +4,11 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). L'API publiqu
 
 ## [Non publié]
 
+### Ajouté
+- Logo du mod (liste des mods en jeu, README), généré par `tools/logo.py`.
+
+## [1.0.0] - 2026-12-08
+
 ### API (`fr.eriniumgroup.api`, version 1.1.0)
 - `ClientRankAPI` : rangs et permissions du joueur local côté client (affichage uniquement), mis à jour à la connexion et à chaque changement ; `ClientRanksSyncedEvent`.
 - `RankAPI` : `get(player, PermissionKey)`, `hasPermission`, `getRank`, `getRanks` (retournent la valeur par défaut de l'appelant tant que les rangs ne sont pas chargés).

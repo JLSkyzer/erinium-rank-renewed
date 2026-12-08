@@ -1,3 +1,5 @@
+<img src="src/main/resources/erinium_rank_renewed.png" alt="Erinium Rank Renewed" width="128" align="right">
+
 # Erinium Rank Renewed
 
 Mod **Forge 1.20.1** (Java 17) de **rangs** et de **permissions typées**, avec une **API publique** pour les autres mods.
