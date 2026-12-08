@@ -18,7 +18,7 @@ repositories {
 }
 
 dependencies {
-    implementation fg.deobf('fr.eriniumgroup:erinium_rank_renewed:1.0.0')
+    implementation fg.deobf('fr.eriniumgroup:erinium_rank_renewed:1.0.1')
 }
 ```
 

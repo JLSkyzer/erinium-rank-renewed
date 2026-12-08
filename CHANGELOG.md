@@ -4,6 +4,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). L'API publiqu
 
 ## [Non publié]
 
+## [1.0.1] - 2026-12-08
+
 ### Ajouté
 - Logo du mod (liste des mods en jeu, README), généré par `tools/logo.py`.
 
