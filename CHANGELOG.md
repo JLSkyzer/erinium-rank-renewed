@@ -11,6 +11,10 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). L'API publiqu
 - `RankInfo`, SPI `RankProvider`.
 - Événements Forge `RankChangedEvent` et `PermissionChangedEvent`.
 
+### Distribution
+- Version 1.0.0 (semver), nom affiché « Erinium Rank Renewed ».
+- Publication Maven préparée : `fr.eriniumgroup:erinium_rank_renewed` (jar réobfusqué + sources) sur `https://maven.eriniumlab.com/releases` (`gradlew publish`).
+
 ### Interne
 - Synchronisation serveur → client (`SimpleChannel` optionnel des deux côtés, instantané JSON des rangs effectifs + parents et des surcharges du joueur).
 - `gradlew runClient -PquickPlayWorld=<monde>` ouvre directement un monde solo (tests sans clic).

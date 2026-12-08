@@ -16,6 +16,7 @@ plugins {
 }
 
 apply plugin: 'org.spongepowered.mixin'
+apply plugin: 'maven-publish'
 
 group = mod_group_id
 version = mod_version
@@ -214,4 +215,39 @@ tasks.named('jar', Jar).configure {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+// Jar des sources publié avec le mod (navigation dans l'API depuis l'IDE des moddeurs)
+java {
+    withSourcesJar()
+}
+
+// Publication : `gradlew publish` vers https://maven.eriniumlab.com/releases
+// Identifiants hors dépôt, dans ~/.gradle/gradle.properties : eriniumMavenUsername / eriniumMavenPassword
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifactId = mod_id
+            from components.java
+            fg.component(it) // retire Minecraft/Forge des dépendances du POM
+            pom {
+                name = mod_name
+                description = mod_description
+                url = 'https://github.com/JLSkyzer/erinium-rank-renewed'
+                licenses {
+                    license {
+                        name = 'MIT'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = 'eriniumMaven'
+            url = 'https://maven.eriniumlab.com/releases'
+            credentials(PasswordCredentials)
+        }
+    }
 }

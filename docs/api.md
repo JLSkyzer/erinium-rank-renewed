@@ -7,7 +7,25 @@ The API lives in the `fr.eriniumgroup.api` package. It depends on no internal pa
 
 ## Depending on the mod
 
-The mod is not yet published to a Maven repository. Meanwhile, declare the release jar as `compileOnly` (or through a `flatDir`/`files`), and add the dependency in your `mods.toml`:
+The mod is published on the **https://maven.eriniumlab.com/releases** Maven repository. In your `build.gradle` (ForgeGradle 6):
+
+```groovy
+repositories {
+    maven {
+        name = 'EriniumLab'
+        url = 'https://maven.eriniumlab.com/releases'
+        content { includeGroup 'fr.eriniumgroup' }
+    }
+}
+
+dependencies {
+    implementation fg.deobf('fr.eriniumgroup:erinium_rank_renewed:1.0.0')
+}
+```
+
+The published jar is reobfuscated: `fg.deobf` remaps it to your mappings. A sources jar is published too.
+
+Then add the dependency in your `mods.toml`:
 
 ```toml
 [[dependencies.mymod]]

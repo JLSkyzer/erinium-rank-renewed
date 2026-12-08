@@ -21,6 +21,27 @@ pip install mkdocs-material mkdocs-static-i18n
 python -m mkdocs serve
 ```
 
+## Utiliser l'API dans votre mod / Using the API in your mod
+
+Le mod est publié sur le dépôt Maven **https://maven.eriniumlab.com/releases** (Forge 1.20.1, ForgeGradle 6). Dans votre `build.gradle` :
+
+```groovy
+repositories {
+    maven {
+        name = 'EriniumLab'
+        url = 'https://maven.eriniumlab.com/releases'
+        content { includeGroup 'fr.eriniumgroup' }
+    }
+}
+
+dependencies {
+    implementation fg.deobf('fr.eriniumgroup:erinium_rank_renewed:1.0.0')
+}
+```
+
+Le jar publié est réobfusqué : `fg.deobf` le remappe vers vos mappings. Les sources sont publiées aussi (navigation dans l'API depuis l'IDE).
+Déclarez ensuite la dépendance dans votre `mods.toml` et lisez le [guide de l'API](https://jlskyzer.github.io/erinium-rank-renewed/fr/api/).
+
 ## Compiler
 
 ```
